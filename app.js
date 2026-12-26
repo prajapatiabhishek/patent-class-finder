@@ -71,19 +71,28 @@ function draw() {
 }
 const more = n => n > shown ? `<p class="note"><button type="button" data-more>Show more</button></p>` : "";
 
-let Q = {};
+let Q = {}, db = E.DB.some(d => d.id === store.db) ? store.db : "patsnap";
+const GO = { inpass: "Paste this into the Title or Abstract box on InPASS.", derwent: "Paste this into Expert Search on Derwent Innovation.", uspto: "Paste this into Advanced Search." };
+function showQuery() {
+  const d = E.DB.find(x => x.id === db), r = Q[db], link = d.url && r.q ? d.url(r.q) : d.open || "";
+  $("db").value = db;
+  $("t-q").value = r.q || (d.sep && r.extra ? "" : "Tick a class or switch on a word.");
+  $("copyq").disabled = !r.q;
+  $("openq").hidden = !link || link.length > 7000; if (link) $("openq").href = link;
+  $("openq").textContent = d.url ? "Open results" : "Open site";
+  $("sep").hidden = !r.extra; $("t-sep").value = r.extra; $("seph").textContent = d.sep ? "Then put these in the " + d.sep : "";
+  const n = [GO[db], ...r.notes].filter(Boolean); $("dbnote").textContent = n.join(" "); $("dbnote").hidden = !n.length;
+}
 function build() {
   $("picked").innerHTML = S.codes.map(s => `<li><b>${E.spaced(s)}</b><span title="${esc(base.at.has(s) ? title(base.at.get(s)) : "")}">${esc(base.at.has(s) ? title(base.at.get(s)) : "")}</span><button type="button" data-drop="${s}" aria-label="Remove ${s}">×</button></li>`).join("");
   $("nopick").hidden = S.codes.length > 0;
   $("words").innerHTML = S.words.map((w, i) => `<button type="button" data-word="${i}" aria-pressed="${w[1]}">${esc(w[0])}</button>`).join("");
   for (const k of ["must", "mode", "field"]) if ($(k).value !== S[k]) $(k).value = S[k];
   $("sub").checked = S.sub;
-  Q = E.queries({ words: S.words.filter(w => w[1]).map(w => w[0]), must: S.must.split(","), codes: S.codes, mode: S.mode, field: S.field, sub: S.sub });
-  Q.ipc = [...new Set(S.codes.map(s => base.at.has(s) ? base.ipc[base.at.get(s)] : "-").filter(x => x !== "-"))].map(E.spaced).join("; ");
-  const url = { google: "https://patents.google.com/?q=" + encodeURIComponent(Q.google), espacenet: "https://worldwide.espacenet.com/patent/search?q=" + encodeURIComponent(Q.espacenet) };
-  $("queries").innerHTML = [["patsnap", "PatSnap"], ["google", "Google Patents"], ["espacenet", "Espacenet"]].map(([k, n]) =>
-    `<div class="query"><div class="line"><h3>${n}</h3><span>${url[k] && Q[k] ? `<a href="${esc(url[k])}" target="_blank" rel="noopener">Open</a>` : ""}<button type="button" data-copy="${k}"${Q[k] ? "" : " disabled"}>Copy</button></span></div><textarea id="t-${k}" readonly aria-label="${n} query">${esc(Q[k] || "Tick a class or switch on a word.")}</textarea></div>`).join("");
-  $("t-ipc").value = Q.ipc || "";
+  const ipc = [...new Set(S.codes.map(s => base.at.has(s) ? base.ipc[base.at.get(s)] : "-").filter(x => x !== "-"))].map(E.spaced);
+  Q = E.queries({ words: S.words.filter(w => w[1]).map(w => w[0]), must: S.must.split(","), codes: S.codes, all: S.sub ? E.under(base, S.codes) : S.codes, ipc, mode: S.mode, field: S.field, sub: S.sub });
+  showQuery();
+  $("t-ipc").value = ipc.join("; "); $("copyipc").disabled = !ipc.length;
   $("jumpn").textContent = S.codes.length + (S.codes.length === 1 ? " class picked" : " classes picked");
   document.querySelectorAll("[data-pick]").forEach(c => { const on = S.codes.includes(c.dataset.pick); c.checked = on; c.closest(".row").classList.toggle("on", on); });
 }
@@ -133,7 +142,7 @@ function excel() {
   const rows = list.map(([s, y, why]) => { const i = base.at.get(s), p = base.ipc[i]; return [E.spaced(s), y, title(i), E.path(base, i).slice(3).map(title).join(" › "), p === "-" ? "None" : E.spaced(p), why, { f: offi(s), t: "Definition" }, { f: gp(s), t: "Patents" }]; });
   const bytes = E.xlsx([
     { name: "Classes", widths: [17, 9, 50, 70, 15, 32, 12, 12], rows: [["CPC class", "Picked", "Title", "Where it sits", "IPC class", "How it was found", "Official text", "Google"], ...rows] },
-    { name: "Queries", widths: [20, 110], rows: [["Database", "Query"], ["PatSnap", Q.patsnap], ["Google Patents", Q.google], ["Espacenet", Q.espacenet], ["IPC codes", Q.ipc]] },
+    { name: "Queries", widths: [20, 110], rows: [["Database", "Query"], ...E.DB.flatMap(d => [[d.name, Q[d.id].q], ...(Q[d.id].extra && !d.ipc ? [[d.name + ", " + d.sep, Q[d.id].extra]] : [])]), ["IPC codes", $("t-ipc").value]] },
     { name: "Search details", widths: [24, 80], rows: [["Item", "Value"], ["Searched for", S.q], ["Words used", S.words.filter(w => w[1]).map(w => w[0]).join("; ")], ["Words switched off", S.words.filter(w => !w[1]).map(w => w[0]).join("; ")], ["Must also contain", S.must], ["CPC version", CPC_META.version], ["Date", today()]] }]);
   give("Classes - " + (S.q.replace(/[^\p{L}\p{N} _-]+/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60) || "search") + ".xlsx", bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 }
@@ -145,6 +154,8 @@ $("addw").addEventListener("submit", e => { e.preventDefault(); const v = $("new
 $("must").addEventListener("input", e => { S.must = e.target.value; build(); });
 for (const k of ["mode", "field"]) $(k).addEventListener("change", e => { S[k] = e.target.value; build(); });
 $("sub").addEventListener("change", e => { S.sub = e.target.checked; build(); });
+$("db").innerHTML = ["Paid", "Free"].map(g => `<optgroup label="${g}">${E.DB.filter(d => d.group === g).map(d => `<option value="${d.id}">${d.name}</option>`).join("")}</optgroup>`).join("");
+$("db").addEventListener("change", e => { db = store.db = e.target.value; keep(); showQuery(); });
 $("clear").addEventListener("click", () => { sample = false; S = { q: S.q, words: [], codes: [], must: "", mode: "focus", field: "tac", sub: true }; build(); say("Cleared."); });
 $("xlsx").addEventListener("click", excel);
 $("save").addEventListener("click", () => {
@@ -176,8 +187,8 @@ document.addEventListener("click", async e => {
     r.insertAdjacentHTML("beforeend", `<div class="tree" tabindex="0" role="region" aria-label="Classes near ${d.tree}">${near.slice(0, 120).map(x => row(x, [], true)).join("")}</div>`);
   }
   else if (d.copy) {
-    const t = $("t-" + d.copy);
-    try { await navigator.clipboard.writeText(Q[d.copy]); b.textContent = "Copied"; } catch (x) { t.focus(); t.select(); b.textContent = document.execCommand("copy") ? "Copied" : "Press Ctrl+C"; }
+    const t = $(d.copy);
+    try { await navigator.clipboard.writeText(t.value); b.textContent = "Copied"; } catch (x) { t.focus(); t.select(); b.textContent = document.execCommand("copy") ? "Copied" : "Press Ctrl+C"; }
     setTimeout(() => { b.textContent = "Copy"; }, 1600);
   }
   else if (d.open) {

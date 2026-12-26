@@ -3,7 +3,7 @@
 Type a keyword, get the patent classes, copy a ready search query. Free, with no AI, account or key.
 
 - **Keyword to class:** searches 254,314 official CPC classes, with hand-picked starting classes for 98 medical-device topics.
-- **Queries:** builds a search for PatSnap, Google Patents and Espacenet, and lists the IPC codes for InPASS.
+- **Queries:** choose the database from a list and copy its query: PatSnap, Orbit, Derwent Innovation, PatSeer, Google Patents, Espacenet, The Lens, PATENTSCOPE, USPTO and InPASS.
 - **Excel:** downloads the classes, queries and search details as an .xlsx file.
 - **Saved searches:** kept in your browser. Use Back up to keep a file or move to another computer.
 
@@ -26,6 +26,10 @@ To do it by hand, run `python scripts/build_data.py`.
 ## Change the hand-picked topics
 
 Edit `scripts/topics.txt`. Each line has a topic, its search words and its classes. Then run the update above.
+
+## Add another database
+
+Add an entry to the `DB` list in `engine.js`. Each entry says how that site writes words and classes.
 
 ## Good to know
 

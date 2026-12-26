@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Patent class finder</title>
-<meta name="claude:search" content="A search tool for patent classes. Type a device or technology keyword to get the matching CPC and IPC classes, tick the ones you want, and copy ready-made search queries for PatSnap, Google Patents and Espacenet, or download them to Excel. Stone and brick-red page with a ruled list of classes and a query panel. Also called a CPC finder, IPC lookup or patent search query builder.">
+<meta name="claude:search" content="A search tool for patent classes. Type a device or technology keyword to get the matching CPC and IPC classes, tick the ones you want, and choose a database such as PatSnap, Orbit, Derwent, Google Patents or Espacenet to copy a ready-made search query, or download them to Excel. Stone and brick-red page with a ruled list of classes and a query panel. Also called a CPC finder, IPC lookup or patent search query builder.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -78,7 +78,7 @@ mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
   #picked b{font-size:15px;overflow-wrap:anywhere}#picked span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#picked button{border:0;padding:0;font-size:20px}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opts label{font-size:14px;color:var(--soft)}.opts select{padding-inline:8px}
   .opts .wide{grid-column:1/-1}.check{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink)!important}
-  .query{margin-top:14px}.query textarea{font:14px/1.45 ui-monospace,Consolas,monospace;resize:vertical;margin-top:4px;background:var(--bg);border-color:var(--rule);min-height:92px}
+  .query{margin-top:14px}.query textarea{font:14px/1.45 ui-monospace,Consolas,monospace;resize:vertical;margin-top:4px;background:var(--bg);border-color:var(--rule);min-height:140px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:3px;color:inherit;text-decoration:none}button:disabled{opacity:.45;cursor:default}
   .query .line>span{display:flex;gap:12px;align-items:center}.query button{min-height:40px}
   .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   #saved li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--rule);padding:4px 0}
@@ -99,8 +99,15 @@ mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
         <label class="wide">Look for words in<select id="field"><option value="tac">Title, abstract and claims</option><option value="ti">Title only</option></select></label>
         <label class="wide check"><input type="checkbox" id="sub" checked>Include the smaller classes under each one</label>
       </div>
-      <div id="queries"></div>
-      <div class="query"><div class="line"><h3>IPC codes</h3><span><button type="button" data-copy="ipc">Copy</button></span></div>
+      <div class="query">
+        <label for="db" class="small soft">Database</label>
+        <select id="db"></select>
+        <textarea id="t-q" readonly aria-label="Search query"></textarea>
+        <div class="btns"><button type="button" class="main" data-copy="t-q" id="copyq">Copy</button><a id="openq" class="btn" target="_blank" rel="noopener">Open results</a></div>
+        <p id="dbnote" class="small soft" style="margin-top:8px"></p>
+        <div id="sep" hidden><div class="line" style="margin-top:10px"><h3 id="seph"></h3><button type="button" data-copy="t-sep">Copy</button></div><textarea id="t-sep" readonly aria-label="Classes for a separate field" style="min-height:64px"></textarea></div>
+      </div>
+      <div class="query"><div class="line"><h3>IPC codes</h3><button type="button" data-copy="t-ipc" id="copyipc">Copy</button></div>
         <p class="soft small">For InPASS and other databases that use IPC only.</p><textarea id="t-ipc" readonly aria-label="IPC codes" style="min-height:48px"></textarea></div>
       <div class="btns"><button class="main" id="xlsx" type="button">Download to Excel</button><button id="save" type="button">Save this search</button></div>
       <p id="msg" class="small" role="status" style="min-height:22px;margin-top:8px"></p></section>
@@ -114,7 +121,7 @@ mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 <footer class="wrap"><div class="g small">
   <div><h3>Where the classes come from</h3><p>The official CPC scheme and CPC-to-IPC table, published by the EPO and USPTO. Titles leave out cross-references, so open the official definition before you rely on a class.</p></div>
   <div><h3>What “hand-picked” means</h3><p>Starting classes chosen for common device topics. They are a guide, not an official or complete list, and they can be edited in <b>scripts/topics.txt</b>.</p></div>
-  <div><h3>What stays private</h3><p>Everything you type stays in this browser. It leaves only when you open a query in Google Patents or Espacenet. No AI, account or key is used.</p></div>
+  <div><h3>What stays private</h3><p>Everything you type stays in this browser. It leaves only when you open a query on another site. No AI, account or key is used.</p></div>
 </div></footer>
 
 <script>var CPC_DATA={},CPC_META,CPC_TOPICS;</script>

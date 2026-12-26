@@ -53,6 +53,7 @@
     if (!b.kids) { b.kids = new Map(); b.parent.forEach((p, i) => { if (p >= 0) { const a = b.kids.get(p); a ? a.push(i) : b.kids.set(p, [i]); } }); }
     return b.kids;
   }
+  const under = (b, list) => { const K = kids(b), r = [], seen = new Set(), go = i => { if (seen.has(i)) return; seen.add(i); r.push(b.sym[i]); (K.get(i) || []).forEach(go); }; list.forEach(s => b.at.has(s) ? go(b.at.get(s)) : r.push(s)); return r; };
   const path = (b, i) => { const r = []; for (let p = b.parent[i]; p >= 0; p = b.parent[p]) r.unshift(p); return r; };
 
   function topicsFor(q, topics) {
@@ -115,27 +116,55 @@
     return { hits: r.filter(x => x[1] >= top * .22).slice(0, 200).map(x => x[0]), miss: miss.map(m => fold(q).split(" ").find(x => stem(x) === m) || m), words: W };
   }
 
-  /* ---- queries ---- */
-  const quote = w => { w = w.replace(/["()]/g, " ").replace(/\s+/g, " ").trim(); return /[\s\-\/]/.test(w) ? '"' + w + '"' : w; };
-  function queries(o) {   // {words, must, codes, mode: focus|wide|class|word, field: tac|ti, sub: bool}
-    const kw = o.words.map(quote).filter(Boolean), mu = (o.must || []).map(quote).filter(Boolean), cd = o.codes;
-    const useW = o.mode !== "class" && kw.length, useC = o.mode !== "word" && cd.length;
-    const join = (a, c, must) => {
-      let s = a && c ? (o.mode === "wide" ? `(${a} OR ${c})` : `${a} AND ${c}`) : a || c;
-      return s && must ? s + " AND " + must : s;
-    };
-    const f = o.field === "ti", or = a => a.join(" OR ");
-    const g = a => a.length ? `${f ? "TI" : "TAC"}=(${or(a)})` : "";
-    const e = a => a.length ? "(" + a.map(w => `${f ? "ti" : "ctxt"}=${w}`).join(" OR ") + ")" : "";
-    const p = a => a.length ? `${f ? "TTL" : "TAC"}:(${or(a)})` : "";
-    return {
-      patsnap: join(useW ? p(kw) : "", useC ? `${o.sub ? "CPC_LOW" : "CPC"}:(${or(cd)})` : "", p(mu)),
-      google: join(useW ? g(kw) : "", useC ? "(" + cd.map(c => `CPC=${c}${o.sub ? "/low" : ""}`).join(" OR ") + ")" : "", g(mu)),
-      espacenet: join(useW ? e(kw) : "", useC ? "(" + cd.map(c => `cpc="${c}${o.sub ? "/low" : ""}"`).join(" OR ") + ")" : "", e(mu))
-    };
-  }
+  /* ---- queries ----
+     One entry per database. Each writes its own words part and classes part;
+     join() combines them the same way everywhere. To add a database, add an entry here.
+     low: "own"  the database includes smaller classes itself
+          "list" it matches exact classes only, so the smaller ones are listed one by one */
+  const quote = w => /[\s\-\/]/.test(w) ? '"' + w + '"' : w;
+  const near = op => w => { const p = w.split(/[\s\-\/]+/).filter(Boolean); return p.length > 1 ? "(" + p.join(" " + op + " ") + ")" : w; };
+  const or = a => a.join(" OR ");
+  const orbit = s => { const m = /^([A-HY]\d\d[A-Z])(\d+)\/(\d+)$/.exec(s); return m[1] + "-" + m[2].padStart(3, "0") + "/" + m[3]; };
   const spaced = s => s.replace(/^([A-HY]\d\d[A-Z])(\d)/, "$1 $2");
-
+  const DB = [
+    { id: "patsnap", name: "PatSnap", group: "Paid", low: "own", words: (a, ti) => `${ti ? "TTL" : "TAC"}:(${or(a.map(quote))})`, codes: (c, sub) => `${sub ? "CPC_LOW" : "CPC"}:(${or(c)})` },
+    { id: "orbit", name: "Orbit Intelligence", group: "Paid", low: "list", words: (a, ti) => `(${or(a.map(near("W")))})${ti ? "/TI" : "/TI/AB/CLMS/ICLM"}`, codes: c => `(${or(c.map(orbit))})/CPC` },
+    { id: "derwent", name: "Derwent Innovation", group: "Paid", sep: "CPC-Any field", low: "list", words: (a, ti) => `${ti ? "TI" : "CTB"}=(${or(a.map(near("ADJ")))})` },
+    { id: "patseer", name: "PatSeer", group: "Paid", low: "own", tacOnly: true, words: a => `TAC:(${or(a.map(quote))})`, codes: (c, sub) => `CPC:(${or(c.map(x => x + (sub ? "$" : "")))})` },
+    { id: "google", name: "Google Patents", group: "Free", low: "own", words: (a, ti) => `${ti ? "TI" : "TAC"}=(${or(a.map(quote))})`, codes: (c, sub) => `(${or(c.map(x => `CPC=${x}${sub ? "/low" : ""}`))})`, url: q => "https://patents.google.com/?q=" + encodeURIComponent(q) },
+    { id: "espacenet", name: "Espacenet", group: "Free", low: "own", words: (a, ti) => `(${or(a.map(w => `${ti ? "ti" : "ctxt"}=${quote(w)}`))})`, codes: (c, sub) => `(${or(c.map(x => `cpc="${x}${sub ? "/low" : ""}"`))})`, url: q => "https://worldwide.espacenet.com/patent/search?q=" + encodeURIComponent(q) },
+    { id: "lens", name: "The Lens", group: "Free", low: "list", words: (a, ti) => (ti ? ["title"] : ["title", "abstract", "claim"]).map(f => `${f}:(${or(a.map(quote))})`).join(" OR ").replace(/^(.* OR (abstract|claim).*)$/, "($1)"), codes: c => `class_cpc.symbol:(${or(c.map(x => `"${x}"`))})`, url: q => "https://www.lens.org/lens/search/patent/list?q=" + encodeURIComponent(q) },
+    { id: "patentscope", name: "PATENTSCOPE (WIPO)", group: "Free", low: "list", words: (a, ti) => (ti ? ["EN_TI"] : ["EN_TI", "EN_AB", "EN_CL"]).map(f => `${f}:(${or(a.map(quote))})`).join(" OR ").replace(/^(.* OR EN_.*)$/, "($1)"), codes: c => `CPC:(${or(c.map(x => `"${spaced(x)}"`))})`, url: q => "https://patentscope.wipo.int/search/en/result.jsf?query=" + encodeURIComponent(q) },
+    { id: "uspto", name: "USPTO Patent Public Search", group: "Free", low: "list", words: (a, ti) => `(${or(a.map(quote))})${ti ? ".TI." : ".TI,AB,CLM."}`, codes: c => `(${or(c.map(x => x + ".CPC."))})`, open: "https://ppubs.uspto.gov/pubwebapp/" },
+    { id: "inpass", name: "InPASS (India)", group: "Free", sep: "IPC field", ipc: true, words: a => or(a.map(quote)), open: "https://iprsearch.ipindia.gov.in/PublicSearch/" }
+  ];
+  const LIST_MAX = 60;       // longest list of single classes written into a query
+  // o: {words, must, codes, all, ipc, mode: focus|wide|class|word, field: tac|ti, sub}
+  // all = the codes with every smaller class under them
+  function queries(o) {
+    const tidy = a => a.map(w => w.replace(/["():=+*?$#<>]/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
+    const kw = tidy(o.words), mu = tidy(o.must || []), ti = o.field === "ti", out = {};
+    const useW = o.mode !== "class" && kw.length > 0, useC = o.mode !== "word" && o.codes.length > 0;
+    for (const d of DB) {
+      const long = o.sub && d.low === "list" && o.all && o.all.length > LIST_MAX;
+      const list = o.sub && d.low === "list" && o.all && !long ? o.all : o.codes;
+      const w = useW ? d.words(kw, ti) : "", m = mu.length ? d.words(mu, ti) : "", notes = [];
+      let q, extra = "";
+      if (d.sep) {           // classes go in a separate box on that site
+        q = [d.id === "inpass" && w && m ? `(${w})` : w, d.id === "inpass" && w && m ? `(${m})` : m].filter(Boolean).join(" AND ");
+        extra = useC ? (d.ipc ? o.ipc || [] : list.map(spaced)).join(d.ipc ? "; " : " OR ") : "";
+      } else {
+        const c = useC ? d.codes(list, o.sub) : "";
+        q = w && c ? (o.mode === "wide" ? `(${w} OR ${c})` : `${w} AND ${c}`) : w || c;
+        if (q && m) q += " AND " + m;
+      }
+      if (useC && long && !d.ipc) notes.push(`There are ${o.all.length} smaller classes under your picks, too many to list, so this matches only the classes you ticked.`);
+      if (d.sep && extra && q) notes.push(`Join the two boxes with ${o.mode === "wide" ? "OR" : "AND"}.`);
+      if (ti && d.tacOnly) notes.push("Title only is not available here, so this searches title, abstract and claims.");
+      out[d.id] = { q, extra, notes };
+    }
+    return out;
+  }
   /* ---- a small .xlsx writer: sheets = [{name, widths, rows}] ; {f: url, t: text} is a link ---- */
   function xlsx(sheets) {
     const enc = new TextEncoder(), x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -177,6 +206,6 @@
     return all;
   }
 
-  const api = { fold, stem, content, parse, kids, path, topicsFor, related, asCode, search, queries, spaced, xlsx };
+  const api = { fold, stem, content, parse, kids, under, path, topicsFor, related, asCode, search, DB, queries, spaced, xlsx };
   if (typeof module !== "undefined") module.exports = api; else root.Engine = api;
 })(this);
