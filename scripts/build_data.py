@@ -55,8 +55,10 @@ def read_scheme(blob):
         sym = (item.findtext("classification-symbol") or "").replace(" ", "")
         ct = item.find("class-title")
         title = "; ".join(filter(None, (squash(text_of(p)) for p in ct.findall("title-part")))) if ct is not None else ""
-        if re.fullmatch(r"[A-HY](\d\d([A-Z](\d+/\d+)?)?)?", sym):
-            add(int(item.get("level", "0")), sym, title)
+        level = int(item.get("level", "0"))
+        # level 6 items are printed captions that repeat the symbol of the group below them
+        if level != 6 and re.fullmatch(r"[A-HY]\d\d[A-Z](\d+/\d+)?", sym):
+            add(level, sym, title)
         for c in item.findall("classification-item"):
             walk(c)
 
@@ -67,7 +69,8 @@ def read_scheme(blob):
             for it in ET.fromstring(z.read(n)).iter("classification-item"):
                 s = (it.findtext("classification-symbol") or "").replace(" ", "")
                 ct = it.find("class-title")
-                if re.fullmatch(r"[A-HY](\d\d)?", s) and ct is not None and s not in heads:
+                # level 3 is an informal caption that shares the class symbol; level 4 is the class
+                if it.get("level") in ("2", "4") and ct is not None and s not in heads:
                     heads[s] = "; ".join(filter(None, (squash(text_of(p)) for p in ct.findall("title-part"))))
     for n in names:
         sub = n[11:15]
@@ -107,8 +110,11 @@ def check(rows, ipc, topics):
     for s in ("A", "A61", "A61M", "A61M25/0133", "A61F2/2418", "G16H50/20", "H04L9/00"):
         if s not in have:
             bad.append("missing " + s)
-    if sum(1 for r in rows if not r[2]) > 500:
-        bad.append("too many classes without a title")
+    blank = [r[1] for r in rows if not r[2]]
+    if len(blank) > 50:
+        bad.append(f"{len(blank)} classes without a title, such as {' '.join(blank[:8])}")
+    if len(have - set(ipc)) > 2000:
+        bad.append(f"{len(have - set(ipc))} classes are missing from the IPC table")
     if bad:
         sys.exit("Data NOT updated: " + "; ".join(bad))
     for t in topics:                 # a withdrawn class is dropped from the guide, and reported
