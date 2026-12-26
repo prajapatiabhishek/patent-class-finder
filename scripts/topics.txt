@@ -1,0 +1,100 @@
+# One topic per line:  name | search words, comma separated | hand-picked CPC classes
+# Words are searched exactly as typed here. Edit freely. scripts/build_data.py checks every class still exists.
+Steerable catheter | steerable, deflectable, articulating catheter, bidirectional catheter, bendable tip, steering catheter, tip deflection, pull wire | A61M25/0133 A61M25/0147 A61M25/0136 A61M25/0138 A61M25/0141 A61M25/0144 A61M25/0105 A61M25/0116 A61M25/0127
+Balloon catheter | balloon catheter, angioplasty balloon, PTA balloon, PTCA balloon, dilatation catheter, dilation catheter, dilatation balloon | A61M25/10 A61M25/104 A61M25/1027 A61M25/1029 A61M25/1002 A61M2025/1043
+Drug-coated balloon | drug coated balloon, drug eluting balloon, DCB, paclitaxel balloon, sirolimus balloon, medicated balloon | A61M2025/105 A61M25/10 A61L29/16 A61L29/08 A61L2300/416 A61L2300/606
+Cutting or scoring balloon | cutting balloon, scoring balloon, incising balloon, scoring element | A61B17/320725 A61M2025/1086 A61M2025/109 A61M25/104 A61B17/3207
+Perfusion balloon | perfusion balloon, perfusion catheter, passive perfusion | A61M2025/1097 A61M2025/1095 A61M25/104
+Balloon manufacture and folding | balloon folding, balloon pleating, balloon forming, balloon blow moulding, balloon material | A61M25/1029 A61M25/1038 A61M2025/1031 A61M2025/1075 A61M2025/1088
+Balloon inflation device | inflation device, indeflator, balloon inflator, inflation syringe, inflation lumen | A61M25/1018 A61M25/10181 A61M25/10182 A61M25/10184 A61M25/10187 A61M25/1025
+Catheter shaft | catheter shaft, braided catheter, coil reinforced catheter, hypotube, multilayer catheter, reinforced catheter, catheter tubing | A61M25/0043 A61M25/005 A61M25/0045 A61M25/0053 A61M25/0054 A61M25/0009 A61M25/0012
+Catheter tip | catheter tip, soft tip, atraumatic tip, distal tip | A61M25/0067 A61M25/0068 A61M25/0069 A61M25/001 A61M2025/0073
+Multi-lumen catheter | multi lumen catheter, multilumen, dual lumen catheter, double lumen | A61M25/0021 A61M25/0023 A61M25/0026 A61M2025/0034 A61M25/0032
+Catheter coating | hydrophilic coating, lubricious coating, catheter coating, antimicrobial catheter, anti-fouling coating | A61M25/0045 A61L29/08 A61L29/085 A61L29/14 A61L29/16 A61M2025/0046 A61M2025/0056
+Guidewire | guidewire, guide wire, pressure wire, coronary wire | A61M25/09 A61M25/09016 A61M25/09025 A61M25/09033 A61M25/09041 A61M2025/09083 A61M2025/09175 A61B5/6851
+Guide catheter and microcatheter | guide catheter, guiding catheter, microcatheter, guide extension catheter, support catheter | A61M25/00 A61M25/0021 A61M25/0043 A61M25/0067 A61M25/01 A61M2025/0042 A61M25/0662
+Introducer sheath | introducer sheath, introducer, vascular access sheath, peel away sheath, expandable sheath, dilator | A61M25/0662 A61M2025/0681 A61M25/0668 A61M29/00 A61M39/06 A61B17/3417 A61M2025/0024
+Haemostasis valve | hemostasis valve, haemostatic valve, hemostatic valve, tuohy borst, y connector | A61M39/06 A61M39/0613 A61M2039/062 A61M2039/0633 A61M39/22
+Central venous catheter and access port | central venous catheter, PICC, CVC, implantable port, port-a-cath, vascular access port, tunnelled catheter | A61M39/0208 A61M25/0194 A61M1/3659 A61M25/00
+Cannula and IV access | IV cannula, peripheral cannula, intravenous catheter, over the needle catheter, safety cannula | A61M25/0606 A61M25/0618 A61M25/0631 A61M25/06 A61M5/158 A61M25/02
+Catheter securement | catheter securement, catheter fixation, securement device, catheter holder | A61M25/02 A61M2025/0246 A61M2025/0266 A61M2025/028
+Transcatheter heart valve | TAVR, TAVI, transcatheter aortic valve, transcatheter heart valve, percutaneous valve, THV, prosthetic heart valve, heart valve, bioprosthetic valve, valve prosthesis, aortic valve | A61F2/2418 A61F2/2412 A61F2/24 A61F2/2409 A61F2/2427 A61F2220/0075 A61F2250/006
+Heart valve delivery system | valve delivery, TAVR delivery, valve deployment, valve delivery catheter, valve loading, valve crimping | A61F2/2427 A61F2/2436 A61F2/2433 A61F2/2439 A61F2/9524 A61F2/95 A61F2/9517
+Paravalvular leak and sealing skirt | paravalvular leak, perivalvular leak, PVL, sealing skirt, outer skirt | A61F2/2418 A61F2/2412 A61F2250/0069 A61F2/2409 A61B17/0057
+Mitral valve repair or replacement | mitral valve, tricuspid valve, edge to edge repair, TEER, TMVR, leaflet clip, mitral clip, mitral regurgitation, atrioventricular valve | A61F2/246 A61F2/2466 A61F2/2442 A61F2/2454 A61F2/2418 A61B17/122 A61B17/1285
+Annuloplasty ring | annuloplasty, annuloplasty ring, valve annulus reduction | A61F2/2445 A61F2/2448 A61F2/2442 A61F2/2466
+Surgical or mechanical heart valve | mechanical heart valve, bileaflet valve, surgical heart valve, sutureless valve | A61F2/2403 A61F2/2412 A61F2/2409 A61F2/2496 A61F2/2427
+Venous valve | venous valve, chronic venous insufficiency | A61F2/2475 A61F2/24
+Valve tissue and leaflet material | pericardium, bovine pericardium, porcine tissue, leaflet material, tissue fixation, anti-calcification, decellularised tissue | A61F2/2415 A61L27/3604 A61L27/3683 A61L27/3687 A61L27/3625 A61L2430/20 A61F2/2412
+Coronary stent | stent, coronary stent, vascular stent, self expanding stent, balloon expandable stent, stent strut | A61F2/82 A61F2/86 A61F2/90 A61F2/91 A61F2/915 A61F2/844 A61F2/958
+Drug-eluting stent | drug eluting stent, DES, drug coated stent, sirolimus eluting, everolimus eluting, stent coating | A61F2250/0067 A61F2/82 A61F2/91 A61L31/16 A61L31/10 A61L2300/416 A61L2300/606
+Bioresorbable stent or scaffold | bioresorbable scaffold, bioresorbable stent, biodegradable stent, BRS, BVS, absorbable stent, PLLA scaffold | A61F2210/0004 A61L31/148 A61F2/82 A61F2/91 A61L31/06 A61L31/022
+Stent delivery | stent delivery, stent delivery system, stent deployment, stent crimping, stent retention | A61F2/95 A61F2/958 A61F2/966 A61F2/9517 A61F2/9522 A61F2/9524
+Stent graft and aneurysm repair | stent graft, endograft, EVAR, TEVAR, abdominal aortic aneurysm, AAA, covered stent, endoleak | A61F2/07 A61F2/06 A61F2/954 A61F2/95 A61F2002/065 A61F2002/077 A61F2/848
+Bifurcation stent | bifurcation stent, bifurcated stent, side branch stent | A61F2/856 A61F2/954 A61F2/91 A61M2025/1045
+Vascular graft | vascular graft, blood vessel prosthesis, bypass graft, ePTFE graft, AV graft, artificial blood vessel | A61F2/06 A61L27/507 A61F2/062 A61B17/11 A61F2/064
+Flow diverter and intracranial aneurysm | flow diverter, intracranial aneurysm, cerebral aneurysm, neurovascular stent, intrasaccular device | A61B17/12118 A61B17/12113 A61F2/90 A61F2/82 A61B17/12172 A61B17/12022 A61F2002/823
+Embolisation coil | embolic coil, embolization coil, embolization, aneurysm coil, detachable coil, vascular plug, embolic agent | A61B17/1214 A61B17/12145 A61B17/12022 A61B17/12109 A61B17/12113 A61B17/12181 A61B17/12186 A61B2017/12054
+Left atrial appendage closure | left atrial appendage, LAA, LAAO, LAAC, LAA occluder, appendage closure | A61B17/12122 A61B17/12172 A61B17/12177 A61B17/12031 A61B17/0057 A61B2017/12054
+Septal occluder | septal occluder, ASD, PFO, VSD, atrial septal defect, patent foramen ovale, septal defect closure, PDA occluder | A61B17/0057 A61B2017/00575 A61B2017/00592 A61B2017/00606 A61B2017/00597 A61B2017/00632
+Interatrial shunt | interatrial shunt, atrial shunt, heart failure shunt, left atrial pressure | A61F2/2487 A61M27/002 A61B17/11 A61F2/2478 A61B2017/1139
+Vascular closure device | vascular closure, vessel closure, puncture closure, arteriotomy closure, femoral closure | A61B17/0057 A61B2017/00659 A61B2017/00672 A61B17/12
+Transseptal puncture | transseptal, transseptal puncture, transseptal needle, septal puncture, RF transseptal | A61B17/3478 A61B2017/00247 A61M25/0084 A61B18/1477 A61B2018/00351
+Thrombectomy | thrombectomy, clot retrieval, stent retriever, clot retriever, embolectomy, thrombus removal, mechanical thrombectomy | A61B17/221 A61B17/22 A61B2017/2215 A61B17/22031 A61B2017/22034 A61B2017/2217 A61B17/3207
+Aspiration catheter | aspiration catheter, aspiration thrombectomy, clot aspiration, suction catheter | A61B17/22 A61M1/84 A61M1/85 A61B2017/22079 A61M25/00 A61B2217/005
+Atherectomy | atherectomy, rotational atherectomy, orbital atherectomy, plaque removal, calcified lesion, debulking | A61B17/3207 A61B17/320758 A61B17/320725 A61B17/320783 A61B2017/320766 A61B2017/320004 A61B17/22
+Intravascular lithotripsy | intravascular lithotripsy, IVL, shockwave balloon, shock wave, calcium modification, electrohydraulic | A61B17/22022 A61B17/22004 A61B17/22012 A61B2017/22025 A61B2017/22051 A61B2017/22062 A61B17/225
+Chronic total occlusion | chronic total occlusion, CTO, crossing catheter, re-entry catheter, subintimal | A61B17/22 A61B2017/22094 A61B2017/22095 A61B2017/22044 A61M25/09 A61M2025/0197
+Embolic protection filter | embolic protection, distal protection, embolic filter, cerebral protection, debris capture | A61F2/013 A61F2/01 A61F2002/016 A61F2/012 A61F2/011
+IVC filter | IVC filter, vena cava filter, inferior vena cava | A61F2/01 A61F2/0105 A61F2/011 A61F2002/016 A61F2/0103
+Cardiac ablation | cardiac ablation, atrial fibrillation, RF ablation, radiofrequency ablation, pulmonary vein isolation, ablation catheter, arrhythmia | A61B18/1492 A61B18/14 A61B2018/00351 A61B2018/00357 A61B2018/00577 A61B2018/00839 A61B18/1206
+Pulsed field ablation | pulsed field ablation, PFA, electroporation, irreversible electroporation, IRE | A61B18/14 A61B18/1492 A61B2018/00613 A61N1/327 A61N1/0412 A61B2018/00351 A61B18/12
+Cryoablation | cryoablation, cryoballoon, cryotherapy, cryosurgery, cryogenic | A61B18/02 A61B2018/0212 A61B2018/0022 A61B2018/0262 A61B2018/00351
+Cardiac mapping | cardiac mapping, electroanatomical mapping, EP mapping, electrophysiology catheter, intracardiac electrogram | A61B5/287 A61B5/6852 A61B5/6858 A61B5/367 A61B5/339 A61B5/283 A61B34/20
+Renal denervation | renal denervation, RDN, renal nerve, sympathetic denervation, resistant hypertension | A61B18/1492 A61B2018/00404 A61B2018/00434 A61B2018/00511 A61N7/022 A61B2018/00577 A61N2007/003
+Intravascular imaging | IVUS, OCT, intravascular ultrasound, optical coherence tomography, intravascular imaging, intracardiac echo, ICE catheter | A61B8/12 A61B5/0066 A61B5/0084 A61B8/445 A61B8/4461 A61B8/0891 A61B5/02007
+Fractional flow reserve | fractional flow reserve, FFR, iFR, pressure guidewire, coronary physiology | A61B5/0215 A61B5/026 A61B5/02007 A61B5/6851 A61B5/02158
+Vessel preparation dilator | tissue dilator, vessel dilation, expandable dilator | A61M29/00 A61M29/02 A61M25/104 A61M2025/1081
+Ventricular assist device | ventricular assist device, LVAD, VAD, heart pump, blood pump, mechanical circulatory support, percutaneous pump, impeller pump | A61M60/178 A61M60/174 A61M60/216 A61M60/237 A61M60/13 A61M60/148 A61M60/408 A61M60/585
+Intra-aortic balloon pump | intra aortic balloon pump, IABP, counterpulsation | A61M60/295 A61M60/274 A61M60/139 A61M60/497 A61M60/843
+ECMO and oxygenator | ECMO, oxygenator, heart lung machine, cardiopulmonary bypass, extracorporeal circulation | A61M1/1698 A61M1/3666 A61M1/3621 A61M60/109 A61M60/113 A61M1/3623
+Dialysis | dialysis, hemodialysis, haemodialysis, dialyser, peritoneal dialysis, AV fistula | A61M1/14 A61M1/16 A61M1/28 A61M1/3653 A61M1/3655 A61M1/1621
+Pacemaker | pacemaker, leadless pacemaker, cardiac pacing, pacing lead, cardiac resynchronization | A61N1/362 A61N1/3756 A61N1/056 A61N1/0573 A61N1/37205 A61N1/368 A61N1/3627
+Defibrillator | defibrillator, ICD, AED, cardioversion, implantable cardioverter | A61N1/39 A61N1/3956 A61N1/3904 A61N1/046 A61N1/0563 A61N1/3987
+Neurostimulation | neurostimulation, deep brain stimulation, spinal cord stimulation, vagus nerve stimulation, neuromodulation | A61N1/36 A61N1/36128 A61N1/0534 A61N1/0551 A61N1/36053 A61N1/36067 A61N1/36071
+Infusion pump | infusion pump, insulin pump, syringe pump, patch pump, elastomeric pump | A61M5/142 A61M5/14248 A61M5/145 A61M5/1452 A61M5/172 A61M2205/18
+Syringe and injector | syringe, prefilled syringe, auto injector, autoinjector, pen injector, safety syringe | A61M5/20 A61M5/2033 A61M5/24 A61M5/28 A61M5/31 A61M5/3202 A61M5/178
+Microneedle and needle-free injection | microneedle, microneedle patch, transdermal, needle free injector, jet injector | A61M37/0015 A61M2037/0023 A61M2037/0061 A61M5/30 A61K9/0021
+Continuous glucose monitoring | continuous glucose monitoring, CGM, glucose sensor, blood glucose | A61B5/14532 A61B5/1486 A61B5/14865 A61B5/14503 A61B5/1451
+Surgical stapler | surgical stapler, linear stapler, circular stapler, endoscopic stapler, stapling device | A61B17/072 A61B17/07207 A61B17/115 A61B17/068 A61B17/1155 A61B2017/00017 A61B2017/07214
+Surgical suture | suture, barbed suture, absorbable suture, suturing device, endoscopic suturing | A61B17/04 A61B17/06166 A61B17/0469 A61L17/00 A61B17/0482 A61B2017/06176 A61L17/10
+Suture anchor | suture anchor, knotless anchor, rotator cuff, soft tissue fixation, soft anchor | A61B17/0401 A61B2017/0409 A61B2017/0414 A61B2017/044 A61F2/0811 A61F2002/0852
+Trocar and access port | trocar, laparoscopic port, laparoscopy access, single port surgery | A61B17/34 A61B17/3417 A61B17/3421 A61B17/3423 A61B17/3462 A61B17/3474
+Laparoscopic instrument | laparoscopic instrument, laparoscopic grasper, minimally invasive forceps, clip applier, ligation clip | A61B17/29 A61B17/2909 A61B17/128 A61B17/1285 A61B17/122 A61B2017/2927
+Energy device | electrosurgical, vessel sealing, bipolar forceps, ultrasonic scalpel, harmonic scalpel, energy device | A61B18/1445 A61B18/1206 A61B17/320068 A61B17/320092 A61B2018/0063 A61B18/14
+Hernia mesh | hernia mesh, surgical mesh, hernia repair, mesh fixation, tacker | A61F2/0063 A61F2002/0068 A61F2002/0072 A61B17/064 A61F2/0045
+Haemostat and sealant | hemostat, haemostat, tissue sealant, tissue adhesive, bone wax, haemostatic powder, surgical glue | A61L24/00 A61L24/043 A61L15/28 A61L2400/04 A61B17/00491 A61L26/0023
+Knee implant | knee replacement, knee implant, total knee arthroplasty, TKA, knee prosthesis, tibial tray, femoral component | A61F2/38 A61F2/3859 A61F2/389 A61F2/3868 A61F2/3886 A61B17/154 A61B17/155
+Hip implant | hip replacement, hip implant, total hip arthroplasty, THA, acetabular cup, femoral stem, hip prosthesis | A61F2/32 A61F2/34 A61F2/36 A61F2/3662 A61F2/3609 A61F2/4609 A61F2/4607
+Spinal implant | spinal implant, interbody cage, spinal fusion, pedicle screw, intervertebral disc, expandable cage | A61F2/44 A61F2/4455 A61F2/447 A61F2/442 A61B17/7032 A61B17/7001 A61B17/70
+Bone plate, screw and nail | bone plate, bone screw, intramedullary nail, fracture fixation, trauma implant, locking plate | A61B17/80 A61B17/8057 A61B17/86 A61B17/72 A61B17/8605 A61B17/7233 A61B17/56
+Bone graft | bone graft, bone cement, bone substitute, bone void filler, vertebroplasty | A61F2/28 A61L27/12 A61L24/06 A61B17/8805 A61L27/46 A61L2430/02 A61F2/4644
+Dental implant | dental implant, implant abutment, tooth implant, osseointegration | A61C8/00 A61C8/0018 A61C8/0022 A61C8/005 A61C8/0048 A61C8/0012
+Orthodontic aligner | clear aligner, orthodontic, orthodontic aligner, orthodontic bracket, braces | A61C7/08 A61C7/00 A61C7/002 A61C7/12 A61C7/14
+Intraocular lens | intraocular lens, IOL, cataract, phacoemulsification, glaucoma shunt | A61F2/16 A61F2/1613 A61F2/1662 A61F9/00745 A61F9/00781 A61F2/1618
+Endoscope | endoscope, single use endoscope, duodenoscope, bronchoscope, colonoscope, capsule endoscopy | A61B1/00 A61B1/005 A61B1/041 A61B1/018 A61B1/2736 A61B1/267 A61B1/00103
+Ureteral stent and urology | ureteral stent, double J stent, urinary catheter, foley catheter, BPH, prostatic stent | A61M27/008 A61F2002/047 A61M25/0017 A61F2/04 A61M2210/1078 A61M25/04 A61F2/82
+Biliary and gastrointestinal stent | biliary stent, oesophageal stent, esophageal stent, enteral stent, colonic stent, LAMS, pancreatic stent | A61F2/04 A61F2002/041 A61F2002/044 A61F2002/045 A61F2/90 A61F2/95
+Bariatric device | bariatric, gastric balloon, intragastric balloon, gastric band, obesity | A61F5/0003 A61F5/0036 A61F5/0056 A61F5/0076 A61F5/005 A61B17/1114
+Surgical robot | surgical robot, robotic surgery, robotic catheter, teleoperated surgery, surgical navigation, robotic arm | A61B34/30 A61B34/37 A61B34/35 A61B34/20 A61B34/71 A61B2034/301 A61B2034/2051
+Wound dressing | wound dressing, negative pressure wound therapy, NPWT, wound healing, hydrogel dressing, bandage | A61F13/00 A61F13/02 A61M1/90 A61F13/05 A61L15/42 A61L15/60 A61L26/008
+Ventilator and airway | ventilator, CPAP, endotracheal tube, tracheostomy, respiratory mask, nasal cannula, oxygen therapy | A61M16/00 A61M16/04 A61M16/0465 A61M16/06 A61M16/0666 A61M16/024
+Inhaler and nebuliser | inhaler, nebulizer, nebuliser, dry powder inhaler, metered dose inhaler, DPI | A61M15/00 A61M15/009 A61M11/00 A61M15/0028 A61M11/005 A61M15/0085
+Wearable patient monitor | wearable, wearable monitor, ECG patch, ECG, heart rate monitor, smartwatch, remote monitoring | A61B5/318 A61B5/681 A61B5/024 A61B5/6833 A61B5/0205 A61B5/0002 A61B5/332
+Blood pressure monitor | blood pressure, cuffless blood pressure, sphygmomanometer, blood pressure cuff | A61B5/021 A61B5/02108 A61B5/022 A61B5/02233 A61B5/02116
+Pulse oximeter | pulse oximeter, oxygen saturation, SpO2, photoplethysmography, PPG | A61B5/14551 A61B5/14552 A61B5/02416 A61B5/1455
+AI medical imaging | AI diagnosis, medical image analysis, machine learning diagnosis, computer aided diagnosis, digital health, clinical decision support | G16H50/20 G16H30/40 A61B5/7267 G06T7/0012 G16H50/30 A61B6/5217 G06T2207/20081
+Ultrasound imaging | ultrasound imaging, ultrasound probe, echocardiography, ultrasound transducer | A61B8/00 A61B8/12 A61B8/4444 A61B8/4483 A61B8/0883 A61B8/5207
+X-ray and CT | x-ray imaging, fluoroscopy, computed tomography, CT scanner, C-arm, angiography | A61B6/03 A61B6/032 A61B6/4441 A61B6/504 A61B6/487 A61B6/12
+Radiopaque marker | radiopaque marker, radio-opaque marker, marker band, fluoroscopic marker, echogenic | A61M25/0108 A61B90/39 A61B2090/3966 A61B2090/3925 A61F2250/0098 A61M2205/32
+Shape memory and nitinol | nitinol, shape memory alloy, superelastic, shape memory | A61F2210/0014 A61F2/86 A61L31/022 A61B2017/00867 A61M2205/0266 A61L2400/16

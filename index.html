@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patent class finder</title>
+<meta name="claude:search" content="A search tool for patent classes. Type a device or technology keyword to get the matching CPC and IPC classes, tick the ones you want, and copy ready-made search queries for PatSnap, Google Patents and Espacenet, or download them to Excel. Stone and brick-red page with a ruled list of classes and a query panel. Also called a CPC finder, IPC lookup or patent search query builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#1b1916,#f0ece6);--soft:light-dark(#5d574f,#b0a89d);--rule:light-dark(#cfc9c0,#3b3631);--brick:light-dark(#b8301a,#f0785f);--on:light-dark(#fff,#1b1310);--hit:light-dark(#f9dfd8,#54281e);--head:light-dark(#1b1916,#2b2622);--headink:#f0ece6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}h2{font-size:20px;line-height:1.2}h3{font-size:16px}
+a{color:var(--brick)}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;border-radius:3px}
+button.main{background:var(--brick);border-color:var(--brick);color:var(--on);font-weight:700}
+button.link{border:0;padding:0 4px;color:var(--brick);text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{border:1px solid var(--soft);background:var(--panel);border-radius:3px;min-height:44px;padding:8px 12px;width:100%}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.soft{color:var(--soft)}.small{font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:var(--headink);padding-block:22px 24px}
+header .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05}header .soft{color:inherit;opacity:.75}
+#find{display:grid;grid-template-columns:minmax(0,1fr) 190px 120px;gap:10px;margin-top:16px}
+#find input,#find select{background:var(--panel);color:var(--ink);border-color:transparent;min-height:52px;font-size:18px}
+#find select{font-size:16px}#find button{min-height:52px}
+#try{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:8px;align-items:center}
+#try button{border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){#try{flex-wrap:nowrap;overflow-x:auto}#try>*{flex:none}#find{grid-template-columns:minmax(0,1fr) 104px}#find input{grid-column:1/-1}}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1>Patent class finder</h1><p class="small soft" id="ver"></p></div>
+  <form id="find" role="search">
+    <input id="q" type="search" aria-label="Keyword or class code" placeholder="Keyword, e.g. steerable catheter, or a class, e.g. A61M25/01" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <select id="scope" aria-label="Which classes to search"><option value="medical">Medical classes</option><option value="all">All technologies</option></select>
+    <button class="main">Find</button>
+  </form>
+  <div id="try" class="small"></div>
+</div></header>
+
+<style>
+#cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:clamp(20px,3vw,44px);padding-block:26px 60px;align-items:start}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.block+.block{margin-top:34px}.note{margin:10px 0 0}
+.row{display:grid;grid-template-columns:32px 124px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row>label{display:grid;place-items:start center;padding-top:2px;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brick)}
+.row .code{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.row .up{color:var(--soft);font-size:14px;line-height:1.4}.row .own{font-weight:500}
+.row .acts{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;align-items:center;margin-top:2px}
+.row .acts a,.row .acts button{min-height:36px;display:inline-flex;align-items:center;padding:0;border:0;color:var(--brick);text-decoration:underline;text-underline-offset:3px}
+.row.on{background:linear-gradient(var(--hit),var(--hit)) no-repeat 0 0/32px 100%}
+mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
+.tree{grid-column:1/-1;background:var(--panel);padding:6px 12px;margin-top:6px;max-height:380px;overflow:auto}
+.tree .row{grid-template-columns:32px 124px minmax(0,1fr);padding:7px 0}.tree .row:last-child{border:0}
+@media(max-width:560px){.row,.tree .row{grid-template-columns:32px minmax(0,1fr)}.row>div{grid-column:2}.row>label{grid-row:1/3}.row>.tree{grid-column:1/-1}}
+@media(max-width:900px){#cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap" id="cols">
+  <div id="results" aria-live="polite"><p class="soft">Loading the class list…</p></div>
+
+  <style>
+  aside{background:var(--panel);padding:18px 18px 20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+  @media(max-width:900px){aside{position:static;max-height:none;margin-inline:-16px}}
+  aside section+section{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
+  .line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{min-height:36px;padding:0 11px;border-color:var(--soft);font-size:15px;color:var(--soft);text-decoration:line-through}
+  .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);text-decoration:none}
+  .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+  #picked{list-style:none}#picked li{display:grid;grid-template-columns:118px minmax(0,1fr) 44px;gap:8px;align-items:center;border-bottom:1px solid var(--rule);font-size:14px}
+  #picked b{font-size:15px;overflow-wrap:anywhere}#picked span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#picked button{border:0;padding:0;font-size:20px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opts label{font-size:14px;color:var(--soft)}.opts select{padding-inline:8px}
+  .opts .wide{grid-column:1/-1}.check{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink)!important}
+  .query{margin-top:14px}.query textarea{font:14px/1.45 ui-monospace,Consolas,monospace;resize:vertical;margin-top:4px;background:var(--bg);border-color:var(--rule);min-height:92px}
+  .query .line>span{display:flex;gap:12px;align-items:center}.query button{min-height:40px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #saved li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--rule);padding:4px 0}
+  #saved .open{border:0;padding:0;text-align:left;font-weight:700}#saved .soft{grid-column:1/-1;padding-bottom:6px}
+  #jump{display:none}@media(max-width:900px){#jump{display:flex;position:fixed;inset:auto 0 0;z-index:5;background:var(--head);color:var(--headink);padding:8px 16px;justify-content:space-between;align-items:center;gap:12px}#jump a{color:inherit;font-weight:700;padding:10px 0}body{padding-bottom:60px}}
+  </style>
+  <aside id="build" aria-label="Your search">
+    <section><div class="line"><h2>Your search</h2><button class="link" id="clear" type="button">Clear</button></div>
+      <h3 style="margin-top:10px">Classes</h3><ul id="picked"></ul><p id="nopick" class="soft small">Tick classes in the list to add them here.</p></section>
+    <section><h3>Words</h3><p class="soft small">Any one of these can match. Click to switch a word off or on.</p>
+      <div class="chips" id="words"></div>
+      <form class="add" id="addw"><input id="neww" aria-label="Add a word or phrase" placeholder="Add a word or phrase"><button>Add</button></form>
+      <label class="small soft" for="must" style="display:block;margin-top:10px">Must also contain (optional, separate with commas)</label>
+      <input id="must" placeholder="e.g. mitral, tricuspid"></section>
+    <section><h3>Query</h3>
+      <div class="opts">
+        <label class="wide">Combine<select id="mode"><option value="focus">Words AND classes (focused)</option><option value="wide">Words OR classes (wide, for full coverage)</option><option value="class">Classes only</option><option value="word">Words only</option></select></label>
+        <label class="wide">Look for words in<select id="field"><option value="tac">Title, abstract and claims</option><option value="ti">Title only</option></select></label>
+        <label class="wide check"><input type="checkbox" id="sub" checked>Include the smaller classes under each one</label>
+      </div>
+      <div id="queries"></div>
+      <div class="query"><div class="line"><h3>IPC codes</h3><span><button type="button" data-copy="ipc">Copy</button></span></div>
+        <p class="soft small">For InPASS and other databases that use IPC only.</p><textarea id="t-ipc" readonly aria-label="IPC codes" style="min-height:48px"></textarea></div>
+      <div class="btns"><button class="main" id="xlsx" type="button">Download to Excel</button><button id="save" type="button">Save this search</button></div>
+      <p id="msg" class="small" role="status" style="min-height:22px;margin-top:8px"></p></section>
+    <section><h3>Saved searches</h3><ul id="saved"></ul><p class="soft small" id="nosaved">None yet. Saved searches stay in this browser only.</p>
+      <div class="btns"><button id="backup" type="button">Back up</button><button id="restore" type="button">Restore</button><input type="file" id="file" accept=".json,application/json" hidden></div></section>
+  </aside>
+</main>
+<div id="jump"><span id="jumpn"></span><a href="#build">Go to query</a></div>
+
+<style>footer{border-top:3px solid var(--ink);padding-block:22px 40px}footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 40px}footer p{margin-top:4px}</style>
+<footer class="wrap"><div class="g small">
+  <div><h3>Where the classes come from</h3><p>The official CPC scheme and CPC-to-IPC table, published by the EPO and USPTO. Titles leave out cross-references, so open the official definition before you rely on a class.</p></div>
+  <div><h3>What “hand-picked” means</h3><p>Starting classes chosen for common device topics. They are a guide, not an official or complete list, and they can be edited in <b>scripts/topics.txt</b>.</p></div>
+  <div><h3>What stays private</h3><p>Everything you type stays in this browser. It leaves only when you open a query in Google Patents or Espacenet. No AI, account or key is used.</p></div>
+</div></footer>
+
+<script>var CPC_DATA={},CPC_META,CPC_TOPICS;</script>
+<script src="engine.js"></script>
+<script src="data/guide.js"></script>
+<script src="data/medical.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
