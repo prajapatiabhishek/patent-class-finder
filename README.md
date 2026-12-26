@@ -9,21 +9,17 @@ Type a keyword, get the patent classes, copy a ready search query. Free, with no
 
 ## Put it online with GitHub Pages
 
-1. On GitHub, choose **New repository**. Name it `patent-class-finder`, set it to **Public**, and create it.
-2. Choose **uploading an existing file**. Drag in everything from inside this folder, including `data` and `scripts`. Then choose **Commit changes**.
-3. Open **Settings > Pages**. Under **Branch**, choose `main` and `/ (root)`, then **Save**.
-4. After a minute or two the page is live at `https://YOUR-NAME.github.io/patent-class-finder/`.
+1. The repository must be public: **Settings > General > Danger Zone > Change visibility**.
+2. Open **Settings > Pages**. Under **Branch**, choose `main` and `/ (root)`, then **Save**.
+3. After a minute or two the page is live at https://prajapatiabhishek.github.io/patent-class-finder/
 
-It also works without GitHub: open `index.html` on your computer.
+It also works without GitHub: download the files and open `index.html`.
 
 ## Update the class list
 
-CPC changes several times a year. To refresh it automatically:
+GitHub checks the official CPC site once a month and saves the new list if anything changed. To run it now, open the **Actions** tab, choose **Update classes**, then **Run workflow**. If the official files look wrong or incomplete, it stops and keeps the old list.
 
-1. Check that the repository contains `.github/workflows/update-classes.yml`. Some computers hide folders that start with a dot, so it may not have uploaded. If it is missing, choose **Add file > Create new file**, type that path as the name, and paste in the file's text.
-2. Open the **Actions** tab, choose **Update classes**, then **Run workflow**.
-
-It then checks monthly. If the official files look wrong or incomplete, it stops and keeps the old list. GitHub pauses scheduled jobs in repositories with no activity for 60 days; the Actions tab shows a button to switch it back on.
+GitHub pauses scheduled jobs in repositories with no activity for 60 days. The Actions tab then shows a button to switch it back on.
 
 To do it by hand, run `python scripts/build_data.py`.
 
@@ -40,4 +36,5 @@ Edit `scripts/topics.txt`. Each line has a topic, its search words and its class
 ## Sources
 
 CPC scheme and CPC-to-IPC concordance: EPO and USPTO, https://www.cooperativepatentclassification.org, version 2026.08.
-The first copy of the data was taken from public GitHub copies of those files (cianhammo/cpc-atlas and hameduddin/benchwork-cpc-to-ipc). The update script reads the official site directly.
+
+The data files are built from the official downloads by `scripts/build_data.py`.
