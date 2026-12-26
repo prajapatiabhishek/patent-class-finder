@@ -142,6 +142,10 @@ def write(rows, ipc, topics, version):
     with open(os.path.join(OUT, "guide.js"), "w", encoding="utf-8") as f:
         f.write("CPC_META=" + json.dumps(meta) + ";\nCPC_TOPICS=[\n" +
                 ",\n".join(json.dumps(t, ensure_ascii=False) for t in topics) + "\n];\n")
+    page = os.path.join(HERE, "..", "index.html")   # new address, so browsers do not reuse an old copy
+    html = open(page, encoding="utf-8").read()
+    with open(page, "w", encoding="utf-8") as f:
+        f.write(re.sub(r"(data/(?:guide|medical)\.js\?v=)[\w.]*", lambda m: m.group(1) + version, html))
     print("Built CPC", version, "with", len(rows), "classes")
 
 

@@ -110,7 +110,7 @@ async function loadAll() {
   for (const [n, s] of CPC_META.sections.entries()) {
     $("results").innerHTML = `<p class="soft">Loading all technologies, part ${n + 1} of ${CPC_META.sections.length}…</p>`;
     try {
-      await new Promise((ok, no) => { if (CPC_DATA[s]) return ok(); const e = document.createElement("script"); e.src = "data/" + s + ".js"; e.onload = ok; e.onerror = no; document.body.append(e); });
+      await new Promise((ok, no) => { if (CPC_DATA[s]) return ok(); const e = document.createElement("script"); e.src = "data/" + s + ".js?v=" + CPC_META.version; e.onload = ok; e.onerror = no; document.body.append(e); });
     } catch (e) { base = E.parse(CPC_DATA.medical); $("scope").value = "medical"; draw(); say("The full list could not be loaded. Check your connection and try again."); return false; }
     E.parse(CPC_DATA[s], base); CPC_DATA[s] = " ";
   }

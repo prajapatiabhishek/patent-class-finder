@@ -29,7 +29,7 @@ Edit `scripts/topics.txt`. Each line has a topic, its search words and its class
 
 ## Add another database
 
-Add an entry to the `DB` list in `engine.js`. Each entry says how that site writes words and classes.
+Add an entry to the `DB` list in `engine.js`. Each entry says how that site writes words and classes. After changing `engine.js` or `app.js`, raise the number after `?v=` for both in `index.html`, so browsers load the new copy.
 
 ## Good to know
 
