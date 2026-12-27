@@ -77,6 +77,9 @@ function showQuery() {
   const d = E.DB.find(x => x.id === db), r = Q[db], link = d.url && r.q ? d.url(r.q) : d.open || "";
   $("db").value = db;
   $("t-q").value = r.q || (d.sep && r.extra ? "" : "Tick a class or switch on a word.");
+  const box = $("t-q"); box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight + 4, 420) + "px";   // show the whole query
+  const must = S.must.split(",").map(x => x.trim()).filter(Boolean);
+  $("mustnote").textContent = must.length ? "Added to the query below: AND " + (must.length > 1 ? "(" + must.join(" OR ") + ")" : must[0]) : "";
   $("copyq").disabled = !r.q;
   $("openq").hidden = !link || link.length > 7000; if (link) $("openq").href = link;
   $("openq").textContent = d.url ? "Open results" : "Open site";

@@ -92,7 +92,8 @@ mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
       <div class="chips" id="words"></div>
       <form class="add" id="addw"><input id="neww" aria-label="Add a word or phrase" placeholder="Add a word or phrase"><button>Add</button></form>
       <label class="small soft" for="must" style="display:block;margin-top:10px">Must also contain (optional, separate with commas)</label>
-      <input id="must" placeholder="e.g. mitral, tricuspid"></section>
+      <input id="must" placeholder="e.g. mitral, tricuspid">
+      <p id="mustnote" class="small" role="status" style="margin-top:6px;font-weight:700"></p></section>
     <section><h3>Query</h3>
       <div class="opts">
         <label class="wide">Combine<select id="mode"><option value="focus">Words AND classes (focused)</option><option value="wide">Words OR classes (wide, for full coverage)</option><option value="class">Classes only</option><option value="word">Words only</option></select></label>
@@ -125,9 +126,9 @@ mark{background:var(--hit);color:inherit;border-radius:2px;padding:0 1px}
 </div></footer>
 
 <script>var CPC_DATA={},CPC_META,CPC_TOPICS;</script>
-<script src="engine.js?v=3"></script>
+<script src="engine.js?v=4"></script>
 <script src="data/guide.js?v=2026.08"></script>
 <script src="data/medical.js?v=2026.08"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

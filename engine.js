@@ -155,8 +155,8 @@
         extra = useC ? (d.ipc ? o.ipc || [] : list.map(spaced)).join(d.ipc ? "; " : " OR ") : "";
       } else {
         const c = useC ? d.codes(list, o.sub) : "";
-        q = w && c ? (o.mode === "wide" ? `(${w} OR ${c})` : `${w} AND ${c}`) : w || c;
-        if (q && m) q += " AND " + m;
+        // the "must also contain" part sits near the front, where it is easy to see
+        q = w && c && o.mode === "wide" ? [m, `(${w} OR ${c})`].filter(Boolean).join(" AND ") : [w, m, c].filter(Boolean).join(" AND ");
       }
       if (useC && long && !d.ipc) notes.push(`There are ${o.all.length} smaller classes under your picks, too many to list, so this matches only the classes you ticked.`);
       if (d.sep && extra && q) notes.push(`Join the two boxes with ${o.mode === "wide" ? "OR" : "AND"}.`);
